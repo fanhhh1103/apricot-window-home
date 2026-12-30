@@ -14,17 +14,60 @@
 </div>
 
 <canvas id="stage" aria-label="拖动环顾，双指缩放"></canvas>
-<div id="hud">
-<header><div id="signature"><svg viewBox="0 0 38 43"><path d="M3 40V18a16 16 0 0 1 32 0v22zM19 2v38M3 19h32M1 40h36M7 8l12 11L31 8"/></svg>杏窗小筑</div>
-<div class="bar"><button id="choose">换户型</button><button id="edit">改格局</button><button class="accent" id="walk">走进去</button></div></header>
-<div id="actions"><button id="import">选户型图</button><input type="file" id="file" accept="image/*" hidden><button id="save">存图</button></div>
-<div id="library" class="paper" hidden><strong>选一套开始</strong><button id="hide">收起</button><div id="plans"></div><button id="gallery">逛精装样板间 ›</button></div>
-<div id="editor" class="paper" hidden>
-<div class="row"><strong id="title"></strong><button id="undo">撤回</button><button id="fold">收起</button></div>
-<canvas id="drawing" width="720" height="484" aria-label="户型小画板"></canvas>
-<div id="tools"></div><div id="hint"></div></div>
-<div id="stick" hidden><b></b></div>
-<div id="bottom"><div id="start"></div><div class="bar" id="styles"><button><i></i>奶油法式</button><button><i></i>日系原木</button><button><i></i>暖灯冬夜</button></div></div>
+<div id="hud" data-stage="1">
+<div id="veil" hidden></div>
+<header>
+<div id="signature"><svg viewBox="0 0 38 43"><path d="M3 40V18a16 16 0 0 1 32 0v22zM19 2v38M3 19h32M1 40h36M7 8l12 11L31 8"/></svg>杏窗小筑</div>
+<button id="swap" class="pill" hidden><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.6L20 8M20 4v4h-4M20 13a8 8 0 0 1-14 4.6L4 16M4 20v-4h4"/></svg>换张图</button>
+</header>
+<nav id="steps" class="pill" aria-label="三步搭好小屋"><button data-go="1"><b>1</b>选户型图</button><i></i><button data-go="2"><b>2</b>改格局</button><i></i><button data-go="3"><b>3</b>走进去</button></nav>
+<div id="tag" hidden></div>
 <div id="notice" role="status" hidden></div>
+<div id="stick" hidden><b></b></div>
+<section id="sheet" class="paper">
+<button id="grab" aria-label="展开改格局" hidden><i></i></button>
+<div id="start" data-state="idle" aria-live="polite">
+<div class="idle">
+<h1>把你家户型图，变成能走进去的小屋</h1>
+<button id="import" class="main"><svg viewBox="0 0 24 24"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7M3 17l5-5 4 4 2.5-2.5L21 19M18 10V3M15 6l3-3 3 3"/></svg>上传我的户型图</button><input type="file" id="file" accept="image/*" hidden>
+<p id="terms">支持 JPG / PNG · 仅在本机生成 3D，不上传服务器</p>
+<button id="sample" class="line">先用现成样板试试（8 套）</button>
+</div>
+<div class="busy" hidden>
+<div class="scan"><img id="thumb" alt="正在识别的户型图"><div><strong>正在搭你的小屋</strong><p id="phase"></p><div class="gauge"><i></i></div></div></div>
+<button id="cancel" class="line">取消</button>
+</div>
+<div class="oops" hidden>
+<div class="scan"><img id="culprit" alt="没认出来的图"><div><strong>这张图没认出户型</strong><p id="reason"></p></div></div>
+<button id="again" class="main"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.6L20 8M20 4v4h-4M20 13a8 8 0 0 1-14 4.6L4 16M4 20v-4h4"/></svg>重新选一张</button>
+<button id="nearby" class="line">改用相近样板微调</button>
+</div>
+</div>
+<div id="peek" hidden>
+<div class="row" id="caption"><strong id="name"></strong><button id="snap" class="soft"><svg viewBox="0 0 24 24"><path d="M4 7h3.5L9 4.5h6L16.5 7H20v12H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>存纪念照</button></div>
+<p id="status"></p>
+<div id="styles" role="group" aria-label="换风格" hidden><button><i></i>奶油法式</button><button><i></i>日系原木</button><button><i></i>暖灯冬夜</button></div>
+<div id="dock">
+<button id="edit" class="tile"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h7M15 12h5M12 4v4M12 12v8"/></svg>改格局</button>
+<button id="look" class="tile" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11v.01M11 7.5v.01M15.5 8.5v.01"/></svg>换风格</button>
+<button id="choose" class="tile"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>换样板</button>
+<button id="leave" class="tile"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>看全屋</button>
+<button id="walk" class="main">走进去逛逛<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button id="save" class="main"><svg viewBox="0 0 24 24"><path d="M4 7h3.5L9 4.5h6L16.5 7H20v12H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>存纪念照</button>
+</div>
+</div>
+<div id="editor" hidden>
+<div class="row"><strong id="title"></strong><button id="undo" class="soft"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg>撤回</button><button id="fold" class="main">完成</button></div>
+<canvas id="drawing" width="720" height="484" aria-label="户型小画板"></canvas>
+<div id="tools" role="group" aria-label="画图工具"></div><div id="hint" role="status"></div>
+</div>
+</section>
+<div id="library" hidden>
+<div id="scrim"></div>
+<section id="shelf" class="paper" role="dialog" aria-modal="true" aria-labelledby="shelfName">
+<button id="drop" aria-label="收起样板"><i></i></button>
+<div class="row"><strong id="shelfName">挑一套样板</strong><button id="hide" class="soft" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="plans"></div><button id="gallery">逛精装样板间 ›</button>
+</section></div>
 </div>
 <script src="./load.js"></script><script type="module" src="./house.js"></script></body></html>
