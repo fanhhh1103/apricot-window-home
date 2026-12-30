@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>杏窗小筑</title><link rel="stylesheet" href="./house.css"></head>
+<body>
+<div id="trial" role="status" aria-live="polite">
+ <div class="pane">
+  <div class="top"><svg viewBox="0 0 44 48" aria-hidden="true"><path fill="#ffbf44" d="M22 1 43 12 22 23 1 12Z"/><path fill="currentColor" d="M1 15 20.5 25.5V47L1 36Z"/><path fill="#c3895b" d="M23.5 25.5 43 15V36L23.5 47Z"/><path fill="#fff" d="M12 6.3 32.5 17 29 19 8.5 8.3Z"/></svg><span>正在布置</span><strong>0%</strong></div>
+  <div class="name">杏窗小筑</div>
+  <div class="track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div></div>
+  <div class="info">正在检查浏览器支持…</div>
+  <div class="tip" data-slow-ms="8000" hidden></div>
+  <button type="button" hidden>重新加载</button>
+ </div>
+</div>
+
+<canvas id="stage" aria-label="拖动环顾，双指缩放"></canvas>
+<div id="hud">
+<header><div id="signature"><svg viewBox="0 0 38 43"><path d="M3 40V18a16 16 0 0 1 32 0v22zM19 2v38M3 19h32M1 40h36M7 8l12 11L31 8"/></svg>杏窗小筑</div>
+<div class="bar"><button id="choose">换户型</button><button id="edit">改格局</button><button class="accent" id="walk">走进去</button></div></header>
+<div id="actions"><button id="import">选户型图</button><input type="file" id="file" accept="image/*" hidden><button id="save">存图</button></div>
+<div id="library" class="paper" hidden><strong>选一套开始</strong><button id="hide">收起</button><div id="plans"></div><button id="gallery">逛精装样板间 ›</button></div>
+<div id="editor" class="paper" hidden>
+<div class="row"><strong id="title"></strong><button id="undo">撤回</button><button id="fold">收起</button></div>
+<canvas id="drawing" width="720" height="484" aria-label="户型小画板"></canvas>
+<div id="tools"></div><div id="hint"></div></div>
+<div id="stick" hidden><b></b></div>
+<div id="bottom"><div id="start"></div><div class="bar" id="styles"><button><i></i>奶油法式</button><button><i></i>日系原木</button><button><i></i>暖灯冬夜</button></div></div>
+<div id="notice" role="status" hidden></div>
+</div>
+<script src="./load.js"></script><script type="module" src="./house.js"></script></body></html>
